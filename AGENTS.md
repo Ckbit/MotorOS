@@ -1,0 +1,10 @@
+# Orientações para manter o MotorOS
+
+- Leia PLAN.md, PROGRESS.md e README.md. Confira o estado Git e preserve alterações do usuário. Nunca publique ou inclua em commits bancos, backups, documentos, fotos pessoais, credenciais ou arquivos de teste de usuários.
+- Mantenha a instalação gratuita, HTTPS, recursos locais, interface pt-BR, BRL, unidades brasileiras e America/Sao_Paulo. Não adicione telemetria nem comunicação externa automática.
+- Não renumere módulos em src/modules.ts. Acrescente IDs, migre a ordem dos painéis existentes e adapte modelos e importações. Não renomeie chaves persistidas sem migração. Mantenha visibilidade, cartões, favoritos e alertas independentes. Ocultar não apaga nem recalcula o passado.
+- Centralize validações no modelo e cálculos em funções puras. Respeite os centavos inteiros e o preço unitário fracionário. Dados ausentes não valem zero. Teste parciais, correções do hodômetro, períodos sem distância e vínculos para evitar duplicidade.
+- Altere o IndexedDB por versões Dexie incrementais e transações atômicas. Preserve IDs, anexos e relacionamentos entre tabelas. Nunca limpe a base para reparar migrações. Valide a versão do backup, faça prévia e cópia preventiva antes de substituir. Exija confirmação para exclusões.
+- Use Web Crypto para dados cifrados. Não registre dados privados no console. Evite HTML não confiável. Restrinja os tipos de anexos. Não trate o bloqueio visual como proteção criptográfica.
+- Preserve base relativa, atualização por confirmação e cache de todos os módulos locais. Teste retrato em tela pequena, áreas seguras, teclado, foco, leitores de tela, temas e controles acessíveis. Para iPhone use WebKit e informe separadamente quais aparelhos reais foram testados.
+- Antes de concluir rode npm test, npm run build e npm run e2e. Cubra novos fluxos, isolamento, migração, restauração, funcionamento desconectado e atualização. Não afirme que um teste passou se ele não foi executado. Revise visualmente e registre evidências e pendências em PROGRESS.md.
